@@ -1,0 +1,66 @@
+/* Resume page previews: one class per project template, modeled on its Word styles. */
+.page{width:816px;min-height:1056px;padding:72px;background:#fff;color:#000;box-sizing:border-box;font-size:11pt;line-height:1.15;
+  --ink:#000;--fill1:#EFEFEF;--fill2:#D9D9D9;--sub:#434343;--rule:#000;font-family:var(--fb);overflow:hidden}
+.page p{margin:0}
+.page .c2{display:flex;justify-content:space-between;gap:16px}
+.page .c2 span:last-child{white-space:nowrap;text-align:right}
+.page .c3{display:grid;grid-template-columns:1fr 1fr 1fr}
+.page .c3 span:nth-child(2){text-align:center}.page .c3 span:nth-child(3){text-align:right}
+.page .bul{position:relative}
+.page.gray{--ink:#333;--rule:#9A9A9A;--sub:#595959}
+.page.black{--ink:#000;--fill1:transparent;--fill2:transparent;--sub:#000;--rule:#000}
+
+/* Chronological – Advanced Labor / IT / Experienced Professional (Roboto family) */
+.t-chrono-labor,.t-chrono-it,.t-chrono-pro{padding:72px 72px 48px}
+:is(.t-chrono-labor,.t-chrono-it,.t-chrono-pro) .r-name{font:var(--fnw) 24pt/1.2 var(--fn);text-align:center;margin-bottom:10pt;color:var(--ink)}
+.t-chrono-pro .r-name{margin-bottom:0}
+.t-chrono-pro .r-occ{font:var(--flw) 14pt/1.2 var(--fl);text-align:center;margin:6pt 0}
+:is(.t-chrono-labor,.t-chrono-it,.t-chrono-pro) .r-contact{background:var(--fill2);text-align:center;padding:3pt 4pt;margin-bottom:10pt;font-family:var(--fb)}
+.t-chrono-pro .r-contact{font-family:var(--fl);font-weight:var(--flw);padding:6pt}
+.t-chrono-pro .r-skillline{font:var(--fhw) 11pt var(--fh);text-align:center;margin:6pt 0}
+:is(.t-chrono-labor,.t-chrono-it,.t-chrono-pro) .r-h1{background:var(--fill1);text-align:center;font:var(--fhw) 16pt/1.3 var(--fh);padding:3pt;margin:12pt 0 6pt;color:var(--ink)}
+:is(.t-chrono-labor,.t-chrono-it) .r-skillcat{margin-top:8pt}
+:is(.t-chrono-labor,.t-chrono-it) :is(.r-skillcat b,.r-jobTitle,.r-eduTitle){font-weight:700}
+.t-chrono-pro :is(.r-jobTitle,.r-eduTitle){font-family:var(--fh);font-weight:var(--fhw)}
+:is(.t-chrono-labor,.t-chrono-it,.t-chrono-pro) :is(.r-jobTitle,.r-eduTitle){margin-top:8pt}
+:is(.t-chrono-labor,.t-chrono-it,.t-chrono-pro) :is(.r-jobSub,.r-eduSub,.r-certText){font-family:var(--fl);font-weight:var(--flw);color:var(--sub)}
+:is(.t-chrono-labor,.t-chrono-it,.t-chrono-pro) .r-bullet{padding-left:calc(var(--bpos,.19in) + .15in);position:relative}
+:is(.t-chrono-labor,.t-chrono-it,.t-chrono-pro) .r-bullet::before{content:"•";position:absolute;left:var(--bpos,.19in);top:0;font-size:1.15em;line-height:inherit}
+
+/* Chronological – Basic (Aptos) */
+.t-chrono-basic{font-size:10.5pt;color:#0D0D0D}
+.t-chrono-basic .r-name{font:var(--fnw) 29pt/1.1 var(--fn);text-align:center;color:var(--ink)}
+.t-chrono-basic .r-contact{text-align:center;font:var(--flw) 9pt var(--fl);color:var(--sub);margin:2pt 0 6pt}
+.t-chrono-basic .r-section{font:var(--fhw) 17pt/1.2 var(--fh);border-bottom:1px solid var(--rule);margin:14pt 0 6pt;padding-bottom:1pt;color:var(--ink)}
+.t-chrono-basic :is(.r-summary,.r-skillrow,.r-loc,.r-duty){font-family:var(--fl);font-weight:var(--flw)}
+.t-chrono-basic .r-job{font-family:var(--fb);font-weight:700;margin-top:10pt}
+.t-chrono-basic .r-loc{color:var(--sub)}
+.t-chrono-basic .r-duty{padding-left:calc(var(--bpos,.25in) + .15in);position:relative}
+.t-chrono-basic .r-duty::before{content:"▪";position:absolute;left:var(--bpos,.25in)}
+
+/* Hybrid – Basic (Georgia + Arial) */
+.t-hybrid-basic{font-family:var(--fb);line-height:1.25}
+.t-hybrid-basic .r-name{font:var(--fnw) 19pt/1.2 var(--fn);text-align:center;color:var(--ink)}
+.t-hybrid-basic .r-contact{text-align:center;color:var(--sub);margin-bottom:4pt}
+.t-hybrid-basic .r-h1{font:var(--fhw) 15pt/1.2 var(--fh);color:var(--ink);border-bottom:1px solid var(--rule);margin:16pt 0 8pt}
+.t-hybrid-basic :is(.r-theme,.r-eduTitle){font-weight:700;font-style:italic;margin-top:8pt}
+.t-hybrid-basic :is(.r-bullet,.r-hist){padding-left:calc(var(--bpos,.25in) + .15in);position:relative}
+.t-hybrid-basic :is(.r-bullet,.r-hist)::before{content:"•";position:absolute;left:var(--bpos,.25in)}
+
+/* Hybrid – Project (Inter) */
+.t-hybrid-project{font-family:var(--fb);letter-spacing:.015em}
+.t-hybrid-project .r-name{background:var(--fill2);text-align:center;font:var(--fnw) 24pt/1.25 var(--fn);color:var(--ink)}
+.t-hybrid-project .r-contact{background:var(--fill2);text-align:center;color:var(--sub);letter-spacing:.07em;padding-bottom:3pt}
+.t-hybrid-project .r-h1{font:var(--fhw) 16pt/1.3 var(--fh);text-decoration:underline;margin:8pt 0 4pt;color:var(--ink)}
+.t-hybrid-project :is(.r-role,.r-eduTitle,.r-h2){font-weight:700;color:var(--ink);margin-top:4pt}
+.t-hybrid-project :is(.r-duty,.r-hist,.r-cert){padding-left:calc(var(--bpos,.19in) + .15in);position:relative;line-height:1.05}
+.t-hybrid-project :is(.r-duty,.r-hist,.r-cert)::before{content:"▪";position:absolute;left:var(--bpos,.19in)}
+.t-hybrid-project .r-eduText{font-style:italic;color:var(--sub)}
+
+/* Two-column bullet lines (Additional Related Experiences, dated custom-section lines) */
+.page .r-bul2{padding-left:calc(var(--bpos,.2in) + .15in);position:relative}
+.page .r-bul2::before{content:"•";position:absolute;left:var(--bpos,.2in)}
+:is(.t-chrono-basic,.t-hybrid-project) .r-bul2::before{content:"▪"}
+.t-chrono-basic .r-bul2{font-family:var(--fl);font-weight:var(--flw)}
+.t-hybrid-project .r-bul2{line-height:1.05}
+.page .blank{min-height:1.15em}
